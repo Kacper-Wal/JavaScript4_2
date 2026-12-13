@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/Kacper-Wal/JavaScript4_2#readme",
   "dependencies": {
+    "cors": "^2.8.6",
     "express": "^4.22.3"
   }
 }
