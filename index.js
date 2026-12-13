@@ -7,6 +7,7 @@ import jokes from './jokes.json' with { type: 'json' };
 const app = express();
 
 app.use(cors());
+app.use(express.json());
 
 //TODO1
 
@@ -51,6 +52,34 @@ app.get('/jokebook/count', (req, res) => {
 });
 
 //TODO2
+
+app.post('/jokebook/joke/:category', (req, res) => {
+
+  const category = req.params.category;
+  const { joke, response } = req.body ?? {};
+
+  if (!categories.includes(category)) {
+    return res.status(400).json({
+      error: 'no jokes for category ' + category
+    });
+  }
+
+  if (typeof joke !== 'string' || !joke.trim() ||
+      typeof response !== 'string' || !response.trim()) {
+    return res.status(400).json({
+      error: 'joke and response must be not empty'
+    });
+  }
+
+  const newJoke = { joke, response };
+
+  jokes[category].push(newJoke);
+
+  return res.status(201).json({
+    message: 'Joke added'
+  });
+
+});
 
 const PORT = process.env.PORT || 3000;
 
